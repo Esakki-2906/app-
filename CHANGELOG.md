@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [bec36d3] - 2026-12-23 11:28:05 IST
+
+- **Progression**: `b457356` --> `eb73fde` --> `bec36d3`
+- **Old Commit Hash**: `b457356` (changelog commit: `eb73fde`)
+- **New Commit Hash**: `bec36d3`
+- **Timestamp (IST)**: `2026-12-23 11:28:05 IST`
+- **Commit Message**: `docs(plan): add implementation plan for ThoughtDump`
+
+### Progression Summary
+Added IMPLEMENTATION_PLAN.md defining the full architecture for ThoughtDump.
+Documented screens, 4-tab bottom navigation, offline-first models, and Material 3 light/dark theme.
+Planned milestones M1 through M6 with verification steps, screenshot targets, and open risks.
+
+### Keylogger Report
+Latest log setup/keylogger/Windows/logs/2026-12-23__11-00-21.log grew from 2,229 to 3,059 bytes.
+It records checking OpenCode in Chrome and VS Code, running opencode --version, and replying yes.
+No manual edits to IMPLEMENTATION_PLAN.md appear in the log; it was authored for Step 2 and approved here.
+
+---
+
 ## [b457356] - 2026-12-23 11:12:56 IST
 
 - **Progression**: `None (Initial Commit)` --> `b457356`
