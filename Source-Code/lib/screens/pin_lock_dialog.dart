@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Modal dialog flow for creating, verifying, or removing the local 4-digit PIN.
 /// Implemented in M5.

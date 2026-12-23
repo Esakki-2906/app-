@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Soft calming reflection card shown after transcribing or viewing an entry.
 /// Implemented in M3.

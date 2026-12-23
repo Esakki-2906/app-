@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Animated tap-to-vent microphone orb widget.
 /// Implemented in M3.

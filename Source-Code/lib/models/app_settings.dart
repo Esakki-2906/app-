@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Preferred wording style for on-device calming reflections.
 enum ReflectionTone {

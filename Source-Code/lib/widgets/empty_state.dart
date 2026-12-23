@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Calm reusable empty-state card used across Vent, Vault, and Insights.
 /// Full styling implemented in M1.

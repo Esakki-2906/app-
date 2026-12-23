@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Reusable 4-digit local passcode keypad widget.
 /// Implemented in M5.

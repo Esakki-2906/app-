@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Full entry transcript, emotion breakdown, reflection, and lock/delete actions.
 /// Implemented in M4.

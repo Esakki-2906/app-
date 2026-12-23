@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Vault list item card supporting locked redaction and quick lock/delete actions.
 /// Implemented in M4.
