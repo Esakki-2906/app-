@@ -1,11 +1,21 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:thought_dump/app.dart';
+import 'package:thought_dump/data/local_vent_repository.dart';
+import 'package:thought_dump/state/thought_dump_controller.dart';
 
 void main() {
-  testWidgets('ThoughtDumpApp renders 4-tab navigation shell', (tester) async {
-    await tester.pumpWidget(const ThoughtDumpApp());
+  testWidgets('ThoughtDumpApp renders 4-tab navigation shell and live preview',
+      (tester) async {
+    final controller = ThoughtDumpController(
+      repository: InMemoryVentRepository(),
+    );
+    await controller.load();
+
+    await tester.pumpWidget(ThoughtDumpApp(controller: controller));
+    await tester.pumpAndSettle();
 
     expect(find.text('ThoughtDump'), findsOneWidget);
+    expect(find.text('Calming reflection'), findsOneWidget);
     expect(find.text('Vent'), findsOneWidget);
     expect(find.text('Vault'), findsOneWidget);
     expect(find.text('Insights'), findsOneWidget);

@@ -1,33 +1,55 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../state/thought_dump_controller.dart';
 import 'insights_screen.dart';
 import 'settings_screen.dart';
 import 'vault_screen.dart';
 import 'vent_screen.dart';
 
 /// Root 4-tab bottom navigation shell for ThoughtDump.
-/// Full polish and auto-lock lifecycle observer added in M1 & M5.
 class ShellScreen extends StatefulWidget {
-  const ShellScreen({super.key});
+  const ShellScreen({super.key, required this.controller});
+
+  final ThoughtDumpController controller;
 
   @override
   State<ShellScreen> createState() => _ShellScreenState();
 }
 
-class _ShellScreenState extends State<ShellScreen> {
+class _ShellScreenState extends State<ShellScreen> with WidgetsBindingObserver {
   int _index = 0;
 
-  static const List<Widget> _pages = [
-    VentScreen(),
-    VaultScreen(),
-    InsightsScreen(),
-    SettingsScreen(),
-  ];
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused &&
+        widget.controller.settings.autoLockOnPause) {
+      widget.controller.lockAllSessions();
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
+    final pages = [
+      VentScreen(controller: widget.controller),
+      const VaultScreen(),
+      const InsightsScreen(),
+      const SettingsScreen(),
+    ];
+
     return Scaffold(
-      body: _pages[_index],
+      body: IndexedStack(index: _index, children: pages),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _index,
         onDestinationSelected: (value) => setState(() => _index = value),
