@@ -15,7 +15,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('ThoughtDump'), findsOneWidget);
-    expect(find.text('Calming reflection'), findsOneWidget);
+    expect(find.text('Tap to speak freely'), findsOneWidget);
     expect(find.text('Vent'), findsOneWidget);
     expect(find.text('Vault'), findsOneWidget);
     expect(find.text('Insights'), findsOneWidget);
