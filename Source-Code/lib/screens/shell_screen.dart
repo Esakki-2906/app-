@@ -43,7 +43,10 @@ class _ShellScreenState extends State<ShellScreen> with WidgetsBindingObserver {
   Widget build(BuildContext context) {
     final pages = [
       VentScreen(controller: widget.controller),
-      const VaultScreen(),
+      VaultScreen(
+        controller: widget.controller,
+        onRequestVentTab: () => setState(() => _index = 0),
+      ),
       const InsightsScreen(),
       const SettingsScreen(),
     ];
