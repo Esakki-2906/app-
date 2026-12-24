@@ -7,6 +7,7 @@ import '../widgets/emotion_chip.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/vent_entry_card.dart';
 import 'entry_detail_screen.dart';
+import 'pin_lock_dialog.dart';
 
 /// Private chronological list of saved venting entries with live search,
 /// emotion filter chips, locked-only filter, and instant lock/delete actions.
@@ -52,6 +53,16 @@ class _VaultScreenState extends State<VaultScreen> {
 
   Future<void> _openEntry(VentEntry entry) async {
     final navigator = Navigator.of(context);
+    if (entry.isLocked &&
+        widget.controller.hasPin &&
+        !widget.controller.isEntryUnlocked(entry.id)) {
+      final ok = await PinLockDialog.ensureUnlocked(
+        context,
+        controller: widget.controller,
+      );
+      if (!ok || !mounted) return;
+      widget.controller.unlockEntryTemporarily(entry.id);
+    }
     await navigator.push<void>(
       MaterialPageRoute(
         builder: (_) => EntryDetailScreen(
@@ -60,6 +71,19 @@ class _VaultScreenState extends State<VaultScreen> {
         ),
       ),
     );
+  }
+
+  Future<void> _toggleEntryLock(VentEntry entry) async {
+    if (entry.isLocked && widget.controller.hasPin) {
+      final ok = await PinLockDialog.ensureUnlocked(
+        context,
+        controller: widget.controller,
+        title: 'Unlock entry',
+        subtitle: 'Enter your PIN to remove the lock on this thought.',
+      );
+      if (!ok || !mounted) return;
+    }
+    await widget.controller.toggleLock(entry.id);
   }
 
   @override
@@ -221,7 +245,7 @@ class _VaultScreenState extends State<VaultScreen> {
                                             .isEntryUnlocked(entry.id),
                                         onTap: () => _openEntry(entry),
                                         onToggleLock: () =>
-                                            controller.toggleLock(entry.id),
+                                            _toggleEntryLock(entry),
                                         onDelete: () => _deleteWithUndo(entry),
                                       );
                                     },

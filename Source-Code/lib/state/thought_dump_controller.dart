@@ -261,6 +261,14 @@ class ThoughtDumpController extends ChangeNotifier {
   Future<void> markPrivacyIntroSeen() =>
       updateSettings(_settings.copyWith(hasSeenPrivacyIntro: true));
 
+  Future<void> setPinCredentials(String hash, String salt) =>
+      updateSettings(_settings.copyWith(pinHash: hash, pinSalt: salt));
+
+  Future<void> clearPin() async {
+    _unlockedEntryIds.clear();
+    await updateSettings(_settings.copyWith(clearPin: true));
+  }
+
   String exportAsJson() {
     const encoder = JsonEncoder.withIndent('  ');
     return encoder.convert({

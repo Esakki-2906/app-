@@ -6,6 +6,7 @@ import '../state/thought_dump_controller.dart';
 import '../theme/emotion_palette.dart';
 import '../widgets/emotion_chip.dart';
 import '../widgets/reflection_card.dart';
+import 'pin_lock_dialog.dart';
 
 /// Full entry transcript, emotion score breakdown, calming reflection,
 /// and instant lock/unlock + delete controls.
@@ -20,6 +21,19 @@ class EntryDetailScreen extends StatelessWidget {
   final String entryId;
 
   static final DateFormat _fullDate = DateFormat('EEEE, MMM d, y · h:mm a');
+
+  Future<void> _toggleLock(BuildContext context, VentEntry entry) async {
+    if (entry.isLocked && controller.hasPin) {
+      final ok = await PinLockDialog.ensureUnlocked(
+        context,
+        controller: controller,
+        title: 'Unlock entry',
+        subtitle: 'Enter your PIN to remove the lock on this thought.',
+      );
+      if (!ok || !context.mounted) return;
+    }
+    await controller.toggleLock(entry.id);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -45,7 +59,7 @@ class EntryDetailScreen extends StatelessWidget {
             actions: [
               IconButton(
                 tooltip: entry.isLocked ? 'Unlock entry' : 'Lock entry',
-                onPressed: () => controller.toggleLock(entry.id),
+                onPressed: () => _toggleLock(context, entry),
                 icon: Icon(
                   entry.isLocked
                       ? Icons.lock_rounded
@@ -158,7 +172,7 @@ class EntryDetailScreen extends StatelessWidget {
                       runSpacing: 12,
                       children: [
                         OutlinedButton.icon(
-                          onPressed: () => controller.toggleLock(entry.id),
+                          onPressed: () => _toggleLock(context, entry),
                           icon: Icon(
                             entry.isLocked
                                 ? Icons.lock_open_rounded
