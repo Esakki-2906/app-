@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [bcab672] - 2026-12-25 14:59:25 IST
+
+- **Progression**: `59a7be6` --> `2e5c21a` --> `bcab672`
+- **Old Commit Hash**: `59a7be6` (changelog commit: `2e5c21a`)
+- **New Commit Hash**: `bcab672`
+- **Timestamp (IST)**: `2026-12-25 14:59:25 IST`
+- **Commit Message**: `test(settings): use phone-sized viewport in Insights and Settings widget tests`
+
+### Progression Summary
+Updated insights_and_settings_test.dart to use a phone-sized viewport (1080x2200) reset via addTearDown.
+Removed scrollUntilVisible calls that caused SettingsScreen's 'Load sample entries' tile to sit off-edge.
+Both PinLockDialog tests passed on CI (17/18); this fixes the last failing widget test.
+
+### Keylogger Report
+Latest log setup/keylogger/Windows/logs/2026-12-25__14-18-43.log grew from 2,610 to 3,494 bytes.
+It records copying the 2e5c21a GitHub Actions test output from Edge and pasting it into VS Code.
+It ends with typing commit to approve the test viewport fix.
+
+---
+
 ## [59a7be6] - 2026-12-25 14:47:52 IST
 
 - **Progression**: `092fe1a` --> `35e8150` --> `59a7be6`
