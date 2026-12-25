@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [2895760] - 2026-12-25 14:30:20 IST
+
+- **Progression**: `b138060` --> `d69a528` --> `2895760`
+- **Old Commit Hash**: `b138060` (changelog commit: `d69a528`)
+- **New Commit Hash**: `2895760`
+- **Timestamp (IST)**: `2026-12-25 14:30:20 IST`
+- **Commit Message**: `ci(android): add GitHub Actions workflow to build APK, AAB, and Release link`
+
+### Progression Summary
+Added .github/workflows/build-apk.yml to build release APK and AAB on GitHub Actions (Java 17 + Flutter stable).
+Configured flutter analyze, flutter test, Actions artifact upload, and GitHub Release v1.0.0 publishing.
+Provides a direct phone download link once pushed to origin/master without requiring local Android Studio.
+
+### Keylogger Report
+Latest log setup/keylogger/Windows/logs/2026-12-25__14-18-43.log (903 bytes) covers this session.
+It records asking for the APK and phone download link, switching briefly to Chrome, and returning to VS Code.
+It ends with typing commit to approve the CI workflow checkpoint.
+
+---
+
 ## [b138060] - 2026-12-25 14:24:47 IST
 
 - **Progression**: `bbba675` --> `769f604` --> `b138060`
