@@ -61,13 +61,14 @@ class PinKeypad extends StatelessWidget {
             );
           }),
         ),
-        SizedBox(
-          height: 28,
+        ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 28),
           child: Center(
             child: errorText == null
                 ? null
                 : Text(
                     errorText!,
+                    textAlign: TextAlign.center,
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: scheme.error,
                       fontWeight: FontWeight.w600,
