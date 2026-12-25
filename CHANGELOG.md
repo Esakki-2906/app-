@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [092fe1a] - 2026-12-25 14:43:44 IST
+
+- **Progression**: `2895760` --> `171011a` --> `092fe1a`
+- **Old Commit Hash**: `2895760` (changelog commit: `171011a`)
+- **New Commit Hash**: `092fe1a`
+- **Timestamp (IST)**: `2026-12-25 14:43:44 IST`
+- **Commit Message**: `fix(ci,ui): prevent PinLockDialog overflow and scroll widgets in tests`
+
+### Progression Summary
+Made PinLockDialog scrollable and compacted PinKeypad buttons to prevent vertical overflow in compact screens and tests.
+Added scrollUntilVisible and ensureVisible in insights_and_settings_test.dart and pin_service_test.dart.
+Updated build-apk.yml to log flutter --version and use flutter analyze --no-fatal-infos.
+
+### Keylogger Report
+Latest log setup/keylogger/Windows/logs/2026-12-25__14-18-43.log grew from 903 to 2,186 bytes.
+It records checking the failed GitHub Actions run in Edge, pasting a screenshot, and asking how to solve it.
+It ends with typing commit to approve the CI/UI fix checkpoint.
+
+---
+
 ## [2895760] - 2026-12-25 14:30:20 IST
 
 - **Progression**: `b138060` --> `d69a528` --> `2895760`
