@@ -35,7 +35,7 @@ class PinKeypad extends StatelessWidget {
               color: scheme.onSurfaceVariant,
             ),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 12),
         ],
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -82,7 +82,7 @@ class PinKeypad extends StatelessWidget {
           ['7', '8', '9'],
         ])
           Padding(
-            padding: const EdgeInsets.only(bottom: 10),
+            padding: const EdgeInsets.only(bottom: 8),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: row
@@ -110,7 +110,7 @@ class PinKeypad extends StatelessWidget {
             const SizedBox(width: 16),
             SizedBox(
               width: 72,
-              height: 56,
+              height: 48,
               child: IconButton(
                 tooltip: 'Backspace',
                 onPressed: enteredLength > 0 ? onBackspace : null,
@@ -140,7 +140,7 @@ class _KeypadButton extends StatelessWidget {
 
     return SizedBox(
       width: 72,
-      height: 56,
+      height: 48,
       child: Material(
         color: scheme.surfaceContainer,
         borderRadius: BorderRadius.circular(18),

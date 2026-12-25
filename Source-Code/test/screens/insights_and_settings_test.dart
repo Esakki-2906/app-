@@ -28,6 +28,12 @@ void main() {
     expect(find.text('Your emotional weather'), findsOneWidget);
     expect(find.text('5'), findsOneWidget);
     expect(find.text('Most frequent feeling'), findsOneWidget);
+
+    await tester.scrollUntilVisible(
+      find.text('Distribution'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.text('Distribution'), findsOneWidget);
   });
 
@@ -50,6 +56,11 @@ void main() {
     await tester.pumpAndSettle();
     expect(controller.settings.themeMode, ThemeMode.dark);
 
+    await tester.scrollUntilVisible(
+      find.text('Grounding'),
+      150,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.tap(find.text('Grounding'));
     await tester.pumpAndSettle();
     expect(controller.settings.reflectionTone, ReflectionTone.grounding);

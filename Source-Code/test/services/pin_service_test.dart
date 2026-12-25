@@ -70,6 +70,7 @@ void main() {
 
     // Wrong PIN stays locked and displays an error.
     for (final digit in ['1', '1', '1', '1']) {
+      await tester.ensureVisible(find.text(digit));
       await tester.tap(find.text(digit));
       await tester.pump();
     }
@@ -78,6 +79,7 @@ void main() {
 
     // Correct PIN opens EntryDetailScreen with transcript visible.
     for (final digit in ['2', '4', '6', '8']) {
+      await tester.ensureVisible(find.text(digit));
       await tester.tap(find.text(digit));
       await tester.pump();
     }
@@ -111,6 +113,7 @@ void main() {
     expect(find.text('Create 4-digit PIN'), findsOneWidget);
 
     for (final digit in ['1', '3', '5', '7']) {
+      await tester.ensureVisible(find.text(digit));
       await tester.tap(find.text(digit));
       await tester.pump();
     }
@@ -118,6 +121,7 @@ void main() {
     expect(find.text('Confirm your PIN'), findsOneWidget);
 
     for (final digit in ['1', '3', '5', '7']) {
+      await tester.ensureVisible(find.text(digit));
       await tester.tap(find.text(digit));
       await tester.pump();
     }

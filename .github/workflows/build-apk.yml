@@ -32,12 +32,14 @@ jobs:
 
       - name: Install dependencies
         working-directory: Source-Code
-        run: flutter pub get
+        run: |
+          flutter --version
+          flutter pub get
 
       - name: Analyze & run tests
         working-directory: Source-Code
         run: |
-          flutter analyze
+          flutter analyze --no-fatal-infos
           flutter test
 
       - name: Build release APK

@@ -194,28 +194,28 @@ class _PinLockDialogState extends State<PinLockDialog> {
 
     return Dialog(
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 340),
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 24, 20, 16),
+        constraints: const BoxConstraints(maxWidth: 360),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               Container(
-                width: 48,
-                height: 48,
+                width: 44,
+                height: 44,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   color: scheme.primary.withValues(alpha: 0.12),
                 ),
                 child: Icon(Icons.lock_rounded, color: scheme.primary),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 10),
               Text(
                 _effectiveTitle,
                 textAlign: TextAlign.center,
                 style: theme.textTheme.titleLarge,
               ),
-              const SizedBox(height: 6),
+              const SizedBox(height: 4),
               PinKeypad(
                 enteredLength: _entered.length,
                 onDigit: _onDigit,
@@ -223,7 +223,7 @@ class _PinLockDialogState extends State<PinLockDialog> {
                 errorText: _error,
                 subtitle: _effectiveSubtitle,
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: 4),
               TextButton(
                 onPressed: () => Navigator.of(context).pop(false),
                 child: const Text('Cancel'),
