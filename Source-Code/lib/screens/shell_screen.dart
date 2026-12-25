@@ -47,8 +47,11 @@ class _ShellScreenState extends State<ShellScreen> with WidgetsBindingObserver {
         controller: widget.controller,
         onRequestVentTab: () => setState(() => _index = 0),
       ),
-      const InsightsScreen(),
-      const SettingsScreen(),
+      InsightsScreen(
+        controller: widget.controller,
+        onRequestVentTab: () => setState(() => _index = 0),
+      ),
+      SettingsScreen(controller: widget.controller),
     ];
 
     return Scaffold(
