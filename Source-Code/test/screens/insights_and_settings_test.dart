@@ -11,6 +11,11 @@ import 'package:thought_dump/theme/app_theme.dart';
 void main() {
   testWidgets('InsightsScreen shows emotion distribution and gentle prompt',
       (tester) async {
+    tester.view.physicalSize = const Size(1080, 2200);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
     final controller = ThoughtDumpController(
       repository: InMemoryVentRepository(),
     );
@@ -28,17 +33,16 @@ void main() {
     expect(find.text('Your emotional weather'), findsOneWidget);
     expect(find.text('5'), findsOneWidget);
     expect(find.text('Most frequent feeling'), findsOneWidget);
-
-    await tester.scrollUntilVisible(
-      find.text('Distribution'),
-      200,
-      scrollable: find.byType(Scrollable).first,
-    );
     expect(find.text('Distribution'), findsOneWidget);
   });
 
   testWidgets('SettingsScreen updates theme, reflection tone, and loads sample entries',
       (tester) async {
+    tester.view.physicalSize = const Size(1080, 2200);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
     final controller = ThoughtDumpController(
       repository: InMemoryVentRepository(),
     );
@@ -56,20 +60,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(controller.settings.themeMode, ThemeMode.dark);
 
-    await tester.scrollUntilVisible(
-      find.text('Grounding'),
-      150,
-      scrollable: find.byType(Scrollable).first,
-    );
     await tester.tap(find.text('Grounding'));
     await tester.pumpAndSettle();
     expect(controller.settings.reflectionTone, ReflectionTone.grounding);
 
-    await tester.scrollUntilVisible(
-      find.text('Load sample entries'),
-      200,
-      scrollable: find.byType(Scrollable).first,
-    );
     await tester.tap(find.text('Load sample entries'));
     await tester.pumpAndSettle();
     expect(controller.totalEntries, 5);
